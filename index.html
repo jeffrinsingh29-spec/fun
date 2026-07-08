@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>For Saranya</title>
     <style>
         :root {
@@ -21,6 +21,7 @@
             background-color: var(--bg);
             font-family: 'Segoe UI', sans-serif;
             overflow: hidden;
+            touch-action: manipulation;
         }
 
         #overlay {
@@ -38,7 +39,7 @@
 
         .enter-btn {
             padding: 20px 40px;
-            font-size: 24px;
+            font-size: 20px;
             background-color: var(--primary);
             color: white;
             border: none;
@@ -67,49 +68,43 @@
 
         .card {
             background: white;
-            padding: 3rem;
+            padding: 2rem;
             border-radius: 30px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             text-align: center;
             width: 90%;
-            max-width: 450px;
+            max-width: 400px;
             z-index: 10;
             display: none;
-            /* Hidden until enter is clicked */
         }
 
         h1 {
             color: var(--primary);
-            font-size: 1.8rem;
-            margin-bottom: 2.5rem;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
         }
 
         .btn-container {
             display: flex;
-            gap: 20px;
+            gap: 15px;
             justify-content: center;
             align-items: center;
             min-height: 60px;
         }
 
         button {
-            padding: 12px 35px;
-            font-size: 18px;
+            padding: 10px 25px;
+            font-size: 16px;
             font-weight: 600;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
         }
 
         #yesBtn {
             background-color: var(--success);
             color: white;
-            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.3);
-        }
-
-        #yesBtn:hover {
-            transform: scale(1.1);
         }
 
         #noBtn {
@@ -119,7 +114,7 @@
 
         #message {
             display: none;
-            font-size: 2rem;
+            font-size: 1.5rem;
             color: var(--primary);
             font-weight: bold;
         }
@@ -146,7 +141,6 @@
     </div>
 
     <script>
-        // Floating hearts
         function createHeart() {
             const heart = document.createElement('div');
             heart.classList.add('heart');
@@ -156,9 +150,8 @@
             document.body.appendChild(heart);
             setTimeout(() => heart.remove(), 5000);
         }
-        setInterval(createHeart, 500);
+        setInterval(createHeart, 800);
 
-        // Logic
         const audio = document.getElementById('bgMusic');
         const enterBtn = document.getElementById('enterBtn');
         const overlay = document.getElementById('overlay');
@@ -172,15 +165,21 @@
         enterBtn.addEventListener('click', () => {
             overlay.style.display = 'none';
             card.style.display = 'block';
-            audio.play();
+            audio.play().catch(e => console.log("Audio play failed"));
         });
 
-        noBtn.addEventListener('mouseover', () => {
+        function moveButton() {
             noBtn.style.position = 'absolute';
-            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
-            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
-            noBtn.style.left = `${Math.max(20, x)}px`;
-            noBtn.style.top = `${Math.max(20, y)}px`;
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 20);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 20);
+            noBtn.style.left = `${Math.max(10, x)}px`;
+            noBtn.style.top = `${Math.max(10, y)}px`;
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
         });
 
         yesBtn.addEventListener('click', () => {
